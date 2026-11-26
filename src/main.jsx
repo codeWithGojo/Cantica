@@ -5,6 +5,7 @@ import { MotionConfig } from 'framer-motion'
 import App from './App'
 import { StoreProvider } from './context/Store'
 import './styles/global.css'
+import './styles/store.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

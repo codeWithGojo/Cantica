@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "rewrites": [{ "source": "/((?!assets/|favicon.svg|robots.txt|sitemap.xml).*)", "destination": "/index.html" }],
   "headers": [
     {

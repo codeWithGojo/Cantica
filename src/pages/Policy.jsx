@@ -34,7 +34,7 @@ export default function Policy() {
   const p = POLICIES[kind]
   if (!p) return <NotFound />
   return (
-    <Page title={`${p.title} — Cantica`} className="inner policy">
+    <Page title={`${p.title} | Cantica`} className="inner policy">
       <header className="page-head">
         <p className="eyebrow">Policies</p>
         <h1 className="display-lg">{p.title}</h1>

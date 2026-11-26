@@ -118,17 +118,16 @@ function Hero({ ready }) {
 
       <motion.div className="hero-social" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : {}} transition={{ delay: 0.9 }}>
         <a href="https://wa.me/2348125089648" target="_blank" rel="noreferrer" data-cursor="hover">wa</a>
-        <span aria-label="Instagram coming soon" title="Instagram — coming soon">ig</span>
-        <span aria-label="TikTok coming soon" title="TikTok — coming soon">tt</span>
+        <span aria-label="Instagram coming soon" title="Instagram: coming soon">ig</span>
+        <span aria-label="TikTok coming soon" title="TikTok: coming soon">tt</span>
       </motion.div>
 
-      <motion.div className="hero-note" initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1, duration: 0.4 }}>
-        <div className="hero-avatars" aria-hidden="true">
-          <img src={img(editorial.look1, 80, '&h=80&crop=faces')} alt="" />
-          <img src={img(editorial.look2, 80, '&h=80&crop=faces')} alt="" />
-        </div>
-        <p>Clothes aren't just fabric and thread. They're how you walk into a room. Six debut pieces, made in Nigeria.</p>
-      </motion.div>
+      <motion.ul className="hero-trust" aria-label="Why shop Cantica" initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1, duration: 0.4 }}>
+        <li><b>Made in Lagos</b> in runs of 60</li>
+        <li><b>Satin, crepe and rib knit</b>, fabric weights listed</li>
+        <li><b>Lagos delivery</b> in 1–2 working days</li>
+        <li><b>Free returns</b> within 14 days</li>
+      </motion.ul>
 
       <motion.div className="hero-badge" initial={{ opacity: 0, scale: 0.8 }} animate={ready ? { opacity: 1, scale: 1 } : {}} transition={{ delay: 1.1, ...spring }}>
         <strong>06</strong>
@@ -136,7 +135,7 @@ function Hero({ ready }) {
       </motion.div>
 
       <motion.div className="hero-cta" initial={{ opacity: 0, y: 20 }} animate={ready ? { opacity: 1, y: 0 } : {}} transition={{ delay: 1.05, duration: 0.4 }}>
-        <Button to="/shop" magnetic icon={<Arrow />}>Start exploring</Button>
+        <Button to="/shop" magnetic icon={<Arrow />}>Shop the debut collection</Button>
       </motion.div>
     </section>
   )
@@ -184,7 +183,7 @@ function HangingCard({ p, index, hovered, setHovered, onOpen }) {
     <div className="rail-item">
       <motion.button
         className="rail-hanger"
-        onPointerEnter={() => setHovered(index)}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(index)}
         onPointerMove={tilt}
         onPointerLeave={reset}
         onFocus={() => setHovered(index)}
@@ -247,7 +246,11 @@ function Rail() {
         </Reveal>
         <Reveal delay={0.1} className="rail-intro">
           <p className="eyebrow">Debut drop / 01–06</p>
-          <p>Everyday pieces with nerve. Hover a piece to lift it off the rail, click to see it up close.</p>
+          <p>
+            Six pieces for full days in Lagos heat and office air-con.{' '}
+            <span className="on-hover">Hover a piece to lift it off the rail.</span>
+            <span className="on-touch">Swipe the rail, tap a piece to see it up close.</span>
+          </p>
         </Reveal>
       </div>
 
@@ -285,7 +288,7 @@ function Editorial() {
         <p className="eyebrow">02 / Why Cantica</p>
         <h2 className="display-lg"><SplitText text="Good in photos." /><br /><SplitText text="Better all day." className="accent-text" delay={0.15} /></h2>
         <Reveal delay={0.1}>
-          <p className="lead">Too many beautiful clothes only work for the photo. They pull, pinch or need a team to style. Cantica starts with shapes you can repeat — then dares you to wear them louder.</p>
+          <p className="lead">Too many beautiful clothes only work for the photo. They pull, pinch or need a team to style. Cantica starts with shapes you can wear three times in one week: a satin blouse at work, the same blouse with wide trousers at dinner, knotted over a dress on Sunday.</p>
         </Reveal>
         <Reveal delay={0.15}>
           <Button to="/story" variant="line" icon={<Arrow />}>Read the story</Button>
@@ -331,7 +334,7 @@ function StudioTeaser() {
 
 export default function Home({ ready }) {
   return (
-    <Page title="Cantica — Dare to Defy" className="home">
+    <Page title="Cantica | Dare to Defy" className="home">
       <Hero ready={ready} />
       <Ticker />
       <Rail />

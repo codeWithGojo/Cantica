@@ -3,24 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Cantica — Dare to Defy</title>
-    <meta name="description" content="Cantica is a concept womenswear store from Nigeria. Explore the debut collection, style pieces on a body that matches yours, and try the checkout in USD or NGN." />
+    <title>Cantica | Dare to Defy</title>
+    <meta name="description" content="Cantica is a demo womenswear store from Lagos. Six debut pieces, a styling studio that sizes each piece to your measurements, and a checkout in naira or dollars." />
     <meta name="theme-color" content="#0b0909" />
-    <meta property="og:title" content="Cantica — Dare to Defy" />
-    <meta property="og:description" content="Six debut pieces, a styling studio and a concept checkout in USD or NGN." />
+    <link rel="canonical" href="https://cantica.vercel.app/" />
+    <meta property="og:site_name" content="Cantica" />
+    <meta property="og:title" content="Cantica | Dare to Defy" />
+    <meta property="og:description" content="Six debut pieces made in Lagos, a styling studio and a checkout in naira or dollars." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cantica.vercel.app" />
+    <meta property="og:url" content="https://cantica.vercel.app/" />
     <meta property="og:image" content="https://images.unsplash.com/photo-1709810529099-0ce6102692df?w=1200&h=630&fit=crop&crop=faces" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=Sora:wght@300..800&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <script>
+      // Apply the saved theme before first paint and load only that theme's two fonts.
+      (function () {
+        var fonts = {
+          black: 'family=Unbounded:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700',
+          pink: 'family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Sora:wght@300..800',
+          white: 'family=Sora:wght@300..800&family=Inter:wght@400;500;600;700'
+        }
+        var t = 'black'
+        try { t = JSON.parse(localStorage.getItem('cantica.theme')) || 'black' } catch (e) {}
+        if (!fonts[t]) t = 'black'
+        document.documentElement.setAttribute('data-theme', t)
+        var l = document.createElement('link')
+        l.id = 'fonts-' + t
+        l.rel = 'stylesheet'
+        l.href = 'https://fonts.googleapis.com/css2?' + fonts[t] + '&display=swap'
+        document.head.appendChild(l)
+      })()
+    </script>
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" />
+      <style>
+        .nojs{font-family:'Space Grotesk',system-ui,sans-serif;background:#0b0909;color:#f5efee;max-width:1100px;margin:0 auto;padding:32px 20px 60px;line-height:1.55}
+        .nojs a{color:#ff8fb3}.nojs h1{font-size:40px;margin:10px 0}.nojs nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+        .nojs ul.grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+        .nojs img{width:100%;height:auto;border-radius:12px;display:block}.nojs .note{padding:12px 14px;border:1px dashed #ff7a8a;border-radius:10px;font-size:14px}
+        .nojs table{border-collapse:collapse}.nojs th,.nojs td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid #333}
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>Cantica needs JavaScript to run the store.</noscript>
+    <!--NOSCRIPT-->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

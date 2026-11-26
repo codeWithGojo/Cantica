@@ -1,4 +1,4 @@
-﻿import { useId } from 'react'
+import { useId } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { bySlug } from '../data/products'
 
@@ -204,19 +204,4 @@ export default function StudioFigure({ body, outfit, fit = 'regular', idle = fal
       </AnimatePresence>
     </motion.svg>
   )
-}
-
-const CHART = [
-  { size: 'XS', bust: 82, waist: 64, hips: 90 },
-  { size: 'S', bust: 86, waist: 68, hips: 94 },
-  { size: 'M', bust: 90, waist: 72, hips: 98 },
-  { size: 'L', bust: 96, waist: 78, hips: 104 },
-  { size: 'XL', bust: 102, waist: 84, hips: 110 },
-  { size: '2X', bust: 999, waist: 999, hips: 999 },
-]
-export const SIZE_CHART = CHART.slice(0, 5)
-
-export function recommendSize({ bust, waist, hips }) {
-  const idx = (key, v) => CHART.findIndex((r) => v <= r[key])
-  return CHART[Math.max(idx('bust', bust), idx('waist', waist), idx('hips', hips))].size
 }

@@ -15,6 +15,14 @@ A concept womenswear store for a Nigerian brand, rebuilt in React with Framer Mo
 - **Bag and checkout**: a three-step checkout with validation and a demo confirmation.
 - **Other details**: custom cursor, magnetic buttons, rolling text links, a header that hides as you scroll down, Lenis smooth scrolling, page transitions and an interactive Christmas tree.
 
+## Store logic
+
+- **Sizing:** each piece is sized separately: tops by bust, trousers by waist and hips, dresses by all three. Oversized fit and height adjust the suggestion, and sold-out sizes are flagged with the nearest size that's in stock (`src/data/sizing.js`).
+- **Money:** each price is converted to naira and rounded first, then the parts are added, so totals always match the lines shown. Nigerian visitors start in NGN.
+- **Saved pieces** persist in localStorage and appear under "Saved" in the bag drawer.
+- **Dialogs** (bag, size guide, mobile menu) trap focus, close on Escape, return focus to the button that opened them, and lock page scroll without depending on Lenis (`src/components/useDialog.js`).
+- **Without JavaScript:** `npm run build` also runs `scripts/prerender.mjs`, which writes one HTML file per route. Each has its own title and share-preview tags and a readable no-JS version of the page. `cleanUrls` in `vercel.json` serves them at `/shop`, `/product/…` and so on.
+
 ## Honest demo
 
 This is a concept store. Forms validate in the browser but nothing is sent, saved or charged, and every screen says so. Photos are free Unsplash images used as stand-ins.

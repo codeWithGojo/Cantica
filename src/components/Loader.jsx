@@ -36,7 +36,7 @@ export default function Loader({ onDone }) {
     >
       <div className="loader-top">
         <span>Debut collection</span>
-        <span>Lagos — 2026</span>
+        <span>Lagos 2026</span>
       </div>
       <h1 className="loader-word" aria-hidden="true">
         {LETTERS.map((l, i) => (

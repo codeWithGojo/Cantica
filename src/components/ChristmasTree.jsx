@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
+import { useLocation } from 'react-router-dom'
+import { read, write } from '../context/Store'
 
 const LIGHTS = [
   [34, 54], [53, 59], [26, 75], [48, 79], [40, 40], [60, 72], [20, 86], [42, 66], [31, 30], [55, 88],
@@ -48,7 +50,31 @@ function Snow({ active }) {
   )
 }
 
+// Only shows in the festive season (20 Nov to 6 Jan), and can be dismissed for good.
+export function inSeason(d = new Date()) {
+  const m = d.getMonth()
+  const day = d.getDate()
+  return (m === 10 && day >= 20) || m === 11 || (m === 0 && day <= 6)
+}
+
 export default function ChristmasTree() {
+  const { pathname } = useLocation()
+  const [dismissed, setDismissed] = useState(() => read('cantica.treeDismissed', false))
+  if (dismissed || !inSeason()) return null
+  // Pages with full-width buttons at the bottom of the screen hide it on phones.
+  const busy = pathname === '/checkout' || pathname.startsWith('/product/') || pathname === '/studio'
+  return (
+    <Tree
+      busy={busy}
+      onDismiss={() => {
+        setDismissed(true)
+        write('cantica.treeDismissed', true)
+      }}
+    />
+  )
+}
+
+function Tree({ busy, onDismiss }) {
   const [lit, setLit] = useState(false)
   const [baubles, setBaubles] = useState([])
   const [snow, setSnow] = useState(false)
@@ -90,7 +116,8 @@ export default function ChristmasTree() {
   return (
     <>
       <Snow active={snow} />
-      <div className="xmas">
+      <div className={`xmas ${busy ? 'xmas--busy' : ''}`}>
+        <button className="xmas-dismiss" onClick={onDismiss} aria-label="Hide the Christmas tree for good" title="Hide tree">✕</button>
         <AnimatePresence>
           {bubble && (
             <motion.div className="xmas-bubble" initial={{ opacity: 0, y: 8, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 6 }} role="status">

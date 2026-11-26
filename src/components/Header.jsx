@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion'
 import { useStore, THEMES } from '../context/Store'
 import { RollText, spring, ease } from './motion'
+import useDialog from './useDialog'
 
 const NAV = [
   { to: '/', label: 'Home' },
@@ -25,6 +26,7 @@ export function ThemeSwitch() {
           title={`${t.label} · ${t.font}`}
           className={`theme-dot ${theme === t.id ? 'is-active' : ''}`}
           style={{ '--dot': t.swatch }}
+          data-label={t.label}
           whileHover={{ scale: 1.15 }}
           whileTap={{ scale: 0.85 }}
           transition={spring}
@@ -88,11 +90,8 @@ export default function Header() {
     setHidden(false)
   }, [location.pathname])
 
-  useEffect(() => {
-    document.body.classList.toggle('menu-open', menu)
-    if (menu) window.__lenis?.stop()
-    else window.__lenis?.start()
-  }, [menu])
+  const menuRef = useRef(null)
+  useDialog(menu, () => setMenu(false), menuRef)
 
   return (
     <>
@@ -160,8 +159,13 @@ export default function Header() {
       <AnimatePresence>
         {menu && (
           <motion.div
+            ref={menuRef}
             id="mobile-menu"
             className="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            data-lenis-prevent
             initial={{ clipPath: 'circle(0% at calc(100% - 36px) 36px)' }}
             animate={{ clipPath: 'circle(150% at calc(100% - 36px) 36px)', transition: { duration: 0.6, ease } }}
             exit={{ clipPath: 'circle(0% at calc(100% - 36px) 36px)', transition: { duration: 0.45, ease } }}

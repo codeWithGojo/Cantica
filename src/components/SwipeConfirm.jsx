@@ -3,9 +3,11 @@ import { motion, useMotionValue, useTransform, animate } from 'framer-motion'
 import { Arrow } from './motion'
 
 // Swipe-to-confirm (idea from Cue's "swipe to join", rebuilt).
-// Drag the knob to the end, or focus it and press Enter / Space.
+// Works by dragging the knob, clicking or tapping the knob (screen readers, voice control),
+// or pressing Enter / Space on it.
 export default function SwipeConfirm({ label, busy, onConfirm }) {
   const track = useRef(null)
+  const dragged = useRef(false)
   const x = useMotionValue(0)
   const [max, setMax] = useState(0)
   const fill = useTransform(x, (v) => v + 56)
@@ -13,11 +15,11 @@ export default function SwipeConfirm({ label, busy, onConfirm }) {
 
   const measure = () => {
     const w = track.current?.offsetWidth || 0
-    setMax(Math.max(0, w - 60))
-    return Math.max(0, w - 60)
+    const m = Math.max(0, w - 60)
+    setMax(m)
+    return m
   }
 
-  // Measure the track before any drag starts, and again when it resizes.
   useLayoutEffect(() => {
     measure()
     if (!('ResizeObserver' in window) || !track.current) return
@@ -27,8 +29,8 @@ export default function SwipeConfirm({ label, busy, onConfirm }) {
   }, [])
 
   const finish = () => {
-    const m = max || measure()
-    animate(x, m, { type: 'spring', stiffness: 500, damping: 40 })
+    if (busy) return
+    animate(x, max || measure(), { type: 'spring', stiffness: 500, damping: 40 })
     onConfirm()
   }
 
@@ -36,6 +38,8 @@ export default function SwipeConfirm({ label, busy, onConfirm }) {
     const m = max || measure()
     if (x.get() > m * 0.85) finish()
     else animate(x, 0, { type: 'spring', stiffness: 500, damping: 40 })
+    // Let the click that follows a drag know it was a drag.
+    setTimeout(() => (dragged.current = false), 0)
   }
 
   return (
@@ -51,18 +55,18 @@ export default function SwipeConfirm({ label, busy, onConfirm }) {
         dragConstraints={{ left: 0, right: max }}
         dragElastic={0.02}
         dragMomentum={false}
-        onDragStart={measure}
+        onDragStart={() => {
+          dragged.current = true
+          measure()
+        }}
         onDragEnd={release}
+        onClick={() => {
+          if (!dragged.current) finish()
+        }}
         style={{ x }}
         whileTap={{ scale: 0.94 }}
-        onKeyDown={(e) => {
-          if (!busy && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault()
-            finish()
-          }
-        }}
-        aria-label={`${label}. Drag right, or press Enter to confirm.`}
-        disabled={busy}
+        aria-label={busy ? 'Placing order' : label.replace('Swipe to place', 'Place')}
+        aria-busy={busy}
         data-cursor="drag"
       >
         {busy ? <span className="spinner" /> : <Arrow />}

@@ -29,10 +29,10 @@ export default function Contact() {
     setState('sending')
     setTimeout(() => setState('done'), 900)
   }
-  const waText = encodeURIComponent(`Hi Cantica! I'm ${form.name || '…'} — ${form.topic.toLowerCase()}: ${form.message}`)
+  const waText = encodeURIComponent(`Hi Cantica! I'm ${form.name || '…'}. About ${form.topic.toLowerCase()}: ${form.message}`)
 
   return (
-    <Page title="Contact — Cantica" className="inner contact">
+    <Page title="Contact | Cantica" className="inner contact">
       <header className="page-head">
         <p className="eyebrow">Contact / We read every note</p>
         <h1 className="display-xl"><SplitText text="Let’s" animateNow /> <span className="accent-text"><SplitText text="talk." animateNow delay={0.1} /></span></h1>
